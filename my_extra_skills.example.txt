@@ -1,0 +1,6 @@
+# Skills you REALLY have that are not on your master CV. One per line.
+# Copy this file to my_extra_skills.txt. The tailor may use these words for a job;
+# it never invents anything outside your master CV and this file.
+# Example:
+# Node.js
+# GraphQL

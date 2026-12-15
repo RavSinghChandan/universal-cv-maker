@@ -1,0 +1,183 @@
+\documentclass[10pt, letterpaper]{article}
+
+\usepackage[top=0.26in, bottom=0.26in, left=0.55in, right=0.55in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{graphicx}
+
+% Contact icons drawn straight from the Font Awesome 5 fonts. The fontawesome5
+% package scans every glyph name at load time, which crashes current Tectonic.
+\DeclareFontFamily{TU}{fasolid}{}
+\DeclareFontShape{TU}{fasolid}{m}{n}{<-> "[FontAwesome5Free-Solid-900.otf]"}{}
+\DeclareFontFamily{TU}{fabrands}{}
+\DeclareFontShape{TU}{fabrands}{m}{n}{<-> "[FontAwesome5Brands-Regular-400.otf]"}{}
+\newcommand{\faSolid}[1]{{\usefont{TU}{fasolid}{m}{n}\symbol{#1}}}
+\newcommand{\faBrand}[1]{{\usefont{TU}{fabrands}{m}{n}\symbol{#1}}}
+\newcommand{\faMapMarkerAlt}{\faSolid{"F3C5}}
+\newcommand{\faPhone}{\faSolid{"F095}}
+\newcommand{\faEnvelope}{\faSolid{"F0E0}}
+\newcommand{\faGlobe}{\faSolid{"F0AC}}
+\newcommand{\faGithub}{\faBrand{"F09B}}
+\newcommand{\faLinkedin}{\faBrand{"F08C}}
+
+\definecolor{primary}{RGB}{0,0,0}
+\definecolor{subtle}{RGB}{85,85,85}
+\definecolor{accent}{RGB}{0,51,153}
+\definecolor{rule}{RGB}{0,0,0}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=primary,
+  linkcolor=primary
+}
+
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+
+\titleformat{\section}
+  {\large\bfseries\color{primary}}
+  {}{0em}{}
+  [\vspace{1pt}\color{rule}{\titlerule[0.5pt]}]
+
+\titlespacing{\section}{0pt}{3.5pt}{1.5pt}
+
+\newcommand{\resumeitem}[1]{\item\small{#1}}
+
+\newcommand{\jobheading}[4]{%
+  \noindent
+  \begin{tabularx}{\textwidth}{@{}X r@{}}
+    \textbf{\color{primary}#1} \textbar{} \textit{\small\color{subtle}#2} &
+    \small\color{subtle}#3 \textbar{} \textit{\small #4}
+  \end{tabularx}%
+}
+
+\newlist{jobitems}{itemize}{1}
+\setlist[jobitems]{
+  label=\textbullet,
+  leftmargin=1.2em,
+  itemsep=0.4pt,
+  topsep=1.5pt,
+  parsep=0pt,
+  after=\vspace{1.5pt}
+}
+
+\newlist{projectitems}{itemize}{1}
+\setlist[projectitems]{
+  label=\textbullet,
+  leftmargin=1.2em,
+  itemsep=0.4pt,
+  topsep=1.5pt,
+  parsep=0pt,
+  after=\vspace{1.5pt}
+}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{primary} Alex Morgan}\\[3pt]
+{\normalsize\color{primary} Backend Engineer \,\textbar\, Python $\cdot$ APIs $\cdot$ Cloud}\\[2pt]
+{\small\color{primary} \textbf{B.Tech in Computer Science}, Sample College of Engineering \textbar{} 2018}\\[4pt]
+
+\footnotesize\color{subtle}
+\faMapMarkerAlt\ Springfield, USA \quad
+\faPhone\ \href{tel:+15550100100}{+1 555 010 0100} \quad
+\faEnvelope\ \href{mailto:alex.morgan@example.com}{alex.morgan@example.com} \quad
+\faGithub\ \href{https://github.com/example-user}{example-user} \quad
+\faLinkedin\ \href{https://www.linkedin.com/in/example-user/}{LinkedIn} \quad
+\faGlobe\ \href{https://example.com/}{Portfolio}
+\end{center}
+\vspace{-4pt}
+
+\section{Summary}
+
+\noindent Engineer who takes a messy, real-world problem from first conversation to a product people use. \textbf{4+ years} building backend and distributed systems for banking and logistics; now on \textbf{platform APIs at Northwind Labs}. Built \textbf{two live products} (SupportPilot and TripLedger) solo, measured on outcomes: latency, cost per request and error rate. \textbf{30+ pull requests merged} across \textbf{12+ open-source libraries}, such as requests and pydantic. \textbf{B.Tech in Computer Science, Sample College of Engineering}.
+
+\section{Education}
+
+\noindent\begin{tabularx}{\textwidth}{@{}X r@{}}
+  \textbf{\color{primary}Example Institute of Technology} &
+  \small\color{subtle}\textbf{Pursuing}
+\end{tabularx}\\[-1pt]
+{\small\color{subtle}Master of Science (M.S.), Computer Science}
+
+\vspace{2pt}
+\jobheading{Sample College of Engineering}{B.Tech}{2014 -- 2018}{CGPA: 8.5}
+
+\section{Experience}
+
+\jobheading{Northwind Labs}{Software Engineer II, Platform APIs}{Sep 2026 -- Present}{Springfield}
+
+\begin{jobitems}
+\resumeitem{Build internal platform APIs and developer tooling used by product teams across the company.}
+\resumeitem{Focus on fitting new services into existing workflows, making them reliable, and keeping them secure.}
+\end{jobitems}
+
+\jobheading{Contoso Systems --- Fabrikam Bank}{Senior Software Engineer}{Nov 2025 -- Sep 2026}{Shelbyville}
+
+\begin{jobitems}
+\resumeitem{Built event-driven payment microservices on Kafka with Spring Boot in a regulated banking environment, improving system efficiency by 40\%.}
+\end{jobitems}
+
+\jobheading{Globex Software --- Skyline Air}{Software Engineer}{Dec 2023 -- Oct 2025}{Capital City}
+
+\begin{jobitems}
+\resumeitem{Built and scaled Java microservices for airline systems handling 500K+ transactions a day.}
+\end{jobitems}
+
+\jobheading{Initech}{Software Engineer}{May 2023 -- Dec 2023}{Springfield}
+
+\begin{jobitems}
+\resumeitem{Built production microservices and enterprise REST APIs.}
+\end{jobitems}
+
+\jobheading{Acme Ventures}{Software Engineer}{Aug 2022 -- May 2023}{Ogdenville}
+
+\begin{jobitems}
+\resumeitem{Shipped e-commerce, healthcare and e-learning products end to end, including APIs serving thousands of concurrent users.}
+\end{jobitems}
+
+\section{Projects \textnormal{\small\color{subtle}--- each scoped, built, shipped and run solo}}
+
+\noindent\href{https://example.com/supportpilot}{\textbf{SupportPilot}} \hfill \textit{\small\color{subtle}Live $\cdot$ FastAPI, PostgreSQL, Redis, Docker}
+
+\begin{projectitems}
+\resumeitem{Multi-tenant helpdesk product: tickets are triaged by rules and a classifier, routed to the right team, and every change is audited.}
+\resumeitem{Every request stored with status, latency and cost $\rightarrow$ success rate and \textbf{cost per request} dashboard; role permissions (read / write / approve, default deny) enforced in code.}
+\resumeitem{Reproducible load test on the production workload: the cached path served the same answers at about 10$\times$ lower cost.}
+\end{projectitems}
+
+\noindent\href{https://example.com/tripledger}{\textbf{TripLedger}} \textbar{} \textit{\small expense tracking} \hfill \textit{\small\color{subtle}REST, event sourcing, React, PostgreSQL}
+
+\begin{projectitems}
+\resumeitem{Splits group trip expenses: a receipt parser, currency conversion, and a day-by-day settlement plan.}
+\resumeitem{Idempotent writes, circuit breakers and retries; a ledger exposed a rounding bug in settlements, now fixed and covered by tests.}
+\end{projectitems}
+
+\section{Open Source}
+
+\noindent\textbf{30+ merged pull requests across 12+ libraries}, each a bug fix with a regression test, merged by maintainers. \hfill \href{https://github.com/example-user}{See~all}
+
+\begin{projectitems}
+\resumeitem{\textbf{requests} (50k$\star$): clearer error when a proxy URL is malformed.}
+\resumeitem{\textbf{pydantic} (20k$\star$): validation error path kept for nested models.}
+\resumeitem{\textbf{httpx} (13k$\star$): timeout applied to the connection phase of streamed requests.}
+\resumeitem{\textbf{click} (15k$\star$): option defaults shown for flags in the help text \textbar{} \textbf{rich} (45k$\star$): tables keep column order with wide characters.}
+\resumeitem{\textbf{attrs}, \textbf{tomli}, \textbf{pytest-mock}: input validation, clearer errors and typing fixes.}
+\end{projectitems}
+
+\section{Skills}
+
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+\textbf{Backend} & Python, Java, FastAPI, Spring Boot, Kafka, REST, gRPC, PostgreSQL, Redis \\[1pt]
+\textbf{Frontend} & TypeScript, React, HTML, CSS \\[1pt]
+\textbf{Cloud \& Ops} & Docker, Kubernetes, AWS, Jenkins, CI/CD, observability \\[1pt]
+\textbf{Data} & SQL, ETL, data modelling, caching \\[1pt]
+\textbf{Security} & OAuth 2.0, JWT / RBAC, input validation, secrets management \\
+\end{tabularx}
+
+\end{document}

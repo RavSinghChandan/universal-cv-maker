@@ -1,0 +1,10 @@
+.venv/
+.env
+outputs/
+data/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+master_cv.tex
+my_extra_skills.txt
+*.pdf
