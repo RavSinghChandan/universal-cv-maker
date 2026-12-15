@@ -43,7 +43,8 @@
   .chip.ok { border:1px solid var(--brand); }
   .chip.gap { border:1px solid var(--bad); color:var(--bad); }
   .chip.miss { border:1px solid var(--warn); color:var(--warn); }
-  iframe { width:100%; height:78vh; min-height:560px; border:1px solid var(--line); border-radius:8px; background:#fff; margin-top:12px; }
+  iframe { width:100%; height:78vh; min-height:560px; border:1px solid var(--line); border-radius:8px; background:#fff; margin:12px 0 4px; }
+  .hr { border-top:1px solid var(--line); margin:14px 0 12px; }
   details { margin-top:10px; } summary { cursor:pointer; font-weight:600; }
   .chg { border-top:1px solid var(--line); padding:8px 0; font-size:13px; }
   .chg b { color:var(--mute); font-weight:600; }
@@ -138,16 +139,18 @@ function show(m) {
   const f = encodeURIComponent(m.folder), p = '/files/' + f + '/' + encodeURIComponent(m.pdf), t = '/files/' + f + '/' + encodeURIComponent(m.tex);
   const a = m.ats;
   $('out').innerHTML = `
-    <div class="score"><div class="big" style="color:${a.holdable_percent >= m.target ? 'var(--brand)' : 'var(--bad)'}">${a.holdable_percent}%</div>
-      <div><b>${a.holdable_percent >= m.target ? '\u2714 ATS match: every phrase your profile supports is in this CV, word for word' : '\u2716 ' + a.missing.length + ' phrase(s) your profile supports could not be placed on one page'}</b>
-      <div class="mute">Job coverage: ${(m.coverage || {}).in_cv ?? a.found.length} of ${(m.coverage || {}).total ?? (m.keywords || []).length} phrases of the posting (${a.percent}%; it was ${(m.ats_before || {}).percent ?? '-'}% before tailoring). The rest are skills your profile does not show: see "Where to improve". ${m.pages} page \u00b7 ${esc(m.company)} \u00b7 ${esc(m.role)}</div>
-      <div class="mute"><b>${(m.format || {}).identical ? '\u2714 Format identical to your master CV' : 'Format not checked (older CV)'}</b></div></div></div>
     <div class="row">
       <a class="btn primary" href="${p}?download=true">Download PDF</a>
       <a class="btn" href="${t}?download=true">Download .tex</a>
       <a class="btn" href="${p}" target="_blank">Open</a>
       <button class="del" onclick="removeCv('${esc(m.folder)}')">Delete this CV</button>
     </div>
+    <iframe class="pdf" src="${p}#view=FitH" title="CV preview"></iframe>
+    <div class="hr"></div>
+    <div class="score"><div class="big" style="color:${a.holdable_percent >= m.target ? 'var(--brand)' : 'var(--bad)'}">${a.holdable_percent}%</div>
+      <div><b>${a.holdable_percent >= m.target ? '\u2714 ATS match: every phrase your profile supports is in this CV, word for word' : '\u2716 ' + a.missing.length + ' phrase(s) your profile supports could not be placed on one page'}</b>
+      <div class="mute">Job coverage: ${(m.coverage || {}).in_cv ?? a.found.length} of ${(m.coverage || {}).total ?? (m.keywords || []).length} phrases of the posting (${a.percent}%; it was ${(m.ats_before || {}).percent ?? '-'}% before tailoring). The rest are skills your profile does not show: see "Where to improve". ${m.pages} page \u00b7 ${esc(m.company)} \u00b7 ${esc(m.role)}</div>
+      <div class="mute"><b>${(m.format || {}).identical ? '\u2714 Format identical to your master CV' : 'Format not checked (older CV)'}</b></div></div></div>
     <div class="chips">${a.found.map(k => `<span class="chip ok">${esc(k)}</span>`).join('')}${a.missing.map(k => `<span class="chip miss" title="You have this, but it is not in the CV text yet">${esc(k)}</span>`).join('')}${a.gaps.map(k => `<span class="chip gap" title="The job asks for it; it is not in your CV, so it was not added">${esc(k)}</span>`).join('')}</div>
     <div class="mute">Green: in the CV. Orange: you have it, not placed yet. Red: the job asks for it and your profile does not show it, so it was not added (see Where to improve).</div>
     ${confirmBox(m)}
@@ -155,10 +158,10 @@ function show(m) {
     ${(m.keywords || []).some(k => k.basis) ? `<details><summary>Written in the job's words because your CV shows it</summary>${m.keywords.filter(k => k.basis).map(k => `<div class="chg"><b>${esc(k.term)}</b> \u2190 ${esc(k.basis)}</div>`).join('')}</details>` : ''}
     ${m.notes ? `<p>${esc(m.notes)}</p>` : ''}
     ${(m.warnings || []).map(w => `<div class="warn">${esc(w)}</div>`).join('')}
-    <iframe src="${p}#view=FitH" title="CV preview"></iframe>
     <details><summary>What changed (${m.changes.length} places)</summary>
       ${m.changes.map(c => `<div class="chg"><b>${esc(c.where)}</b><div class="before">${esc(c.before)}</div><div class="after">${esc(c.after)}</div></div>`).join('')}
     </details>`;
+  $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function confirmBox(m) {
